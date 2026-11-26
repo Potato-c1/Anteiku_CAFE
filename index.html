@@ -10,7 +10,8 @@
         body { padding: 0; margin: 0; background-color: #ffebe0; }
 
         header { display: flex; 
-            justify-content: space-between; 
+            flex-direction: row;
+            justify-content: space-between;
             align-items: center;
             border-bottom: solid 0.5rem #d4a373;
             background-color: #2b1e1a;
@@ -19,13 +20,14 @@
             top: 0;
             z-index: 100; }
 
-        .logo { margin-right: 20rem; 
-            font-size: 1.5rem; 
+        .logo { font-size: 1.5rem; 
             font-weight: 700; 
             color: #d4a373;
             transition: 0.3s }
 
         .logo:hover { color: #f3d6ba; transform: translateY(-1px);}
+
+        .Navigation { display: flex; justify-content: center; align-items: center; gap: 1rem; }
 
         header a { color: #d0ffd0; text-decoration: none; transition: 0.3s; }
         header a:hover { color: #9aff9a; transform: translateY(-1px);}
@@ -155,9 +157,11 @@
 <body>
     <header>
         <a href="index.html" class="logo">☕ Anteiku Coffe Shop</a>
+        <div class="Navigation">
         <a href="Products.html"> Products </a>
         <a href="About.html"> About us </a>
         <a href="#aboutShop"> About Shop</a>
+        </div>
     </header>
 
     <section class="mainPage">

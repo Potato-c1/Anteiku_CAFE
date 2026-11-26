@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+        html { font-size: 16px; }
+
+        body { margin: 0; padding: 0; background: #ffebe0; }
+
+        header { display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            border-bottom: solid 0.5rem #d4a373;
+            background: #2b1e1a;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100; }
+
+        .logo { font-size: 1.5rem; 
+            font-weight: 700; 
+            color: #d4a373;
+            text-decoration: none;
+            transition: 0.3s; }
+
+         .logo:hover { color: #f3d6ba; transform: translateY(-1px);}
+
+        .searchTab { display: flex; 
+            flex-direction: row; 
+            justify-content: space-between; 
+            margin: 0.5rem; 
+            padding: 1rem; 
+            background: #d4a373;
+            border-radius: 5px; }
+
+        .searchBar { height: 2rem; 
+            width: 18rem; 
+            background: #2b1e1a; 
+            color: #ffffff; 
+            border-radius: 5px; }
+
+        .searchBar::placeholder { color: #aaaaaa; }
+
+        .catagory { height: 1.8rem; border-radius: 5px; background: #d0ffd0; color: #2b1e1a; }
+
+        .productListDesign { padding: 1rem; 
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem; }
+            
+        .productCard { display: flex; 
+            flex-direction: column;
+            background: linear-gradient(to bottom right, #d4a373, #bd8751); 
+            box-shadow: 0.3rem 0.3rem 0.3rem #f3b695; 
+            padding: 0.5rem; 
+            border-radius: 5px; }
+
+        .productCard:hover { transform: translateY(-3px);}
+ 
+        .productInfo { padding: 1rem; flex-grow: 1;}
+
+        .productInfo p { margin: 0; }
+
+        .productImage { height: 12rem; width: 100%; object-fit: cover; border: solid 2px #2b1e1a; border-radius: 5px; }
+
+        .productCatagory { font-size: 1.2rem; font-weight: 700; color: #0d8613; }
+
+        .productInfo .productName { font-size: 2rem; font-weight: 700; color: #2b1e1a; margin-bottom: 1rem; }
+
+        .productPrice { font-size: 1.7rem; font-weight: 700; }
+
+        .cartButton:hover { background: #aaaaaa; }
+
+        .cartSideBar {
+            position: fixed;
+            top: 0;
+            right: -350px; /* Hidden off-screen by default */
+            width: 320px;
+            height: 100vh;
+            background: #2b1e1a;
+            color: #ffebe0;
+            border-left: solid 0.3rem #d4a373;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: right 0.3s ease;
+            z-index: 200;
+            padding: 1rem;
+            box-sizing: border-box; }
+
+        .cartSideBar.open { right: 0; }
+
+        .cartHeader {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #d4a373;
+            padding-bottom: 0.5rem; }
+
+        .closeCart {
+            background: none;
+            border: none;
+            color: #d4a373;
+            font-size: 1.5rem;
+            cursor: pointer; }
+
+        .cartItems {
+            flex-grow: 1;
+            overflow-y: auto;
+            margin: 1rem 0; }
+
+        .cartItem {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #3d2c27;
+            padding: 0.75rem;
+            border-radius: 5px;
+            margin-bottom: 0.5rem; }
+
+        .cartControls span {
+            margin: 0 0.5rem;
+            font-weight: bold; }
+
+        .cartFooter {
+            border-top: 2px solid #d4a373;
+            padding-top: 1rem; }
+
+        .totalRow {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem; }
+
+        .checkoutBtn {
+            width: 100%;
+            padding: 0.75rem;
+            background: #0d8613;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer; }
+
+        .checkoutBtn:hover { background: #12a819; }
+
+        .addCart { display: flex; 
+            flex-direction: row; 
+            justify-content: space-between; 
+            padding: 0.5rem; 
+            background: #2b1e1a; 
+            color: #d4a373; 
+            border-radius: 5px; }
+        
+        .addCartButtonBox { display: inline-flex; justify-content: center; align-items: center; }
+
+        .addCartButton { width: 4rem; height: 2rem; border-radius: 5px; border: 0; background: #d4a373; color: #2b1e1a; }
+        .addCartButton:hover { background: #ffebe0; color: #2b1e1a; }
+
+    </style>
+
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">☕ Anteiku Coffe Shop</a>
+        <button class="cartButton" onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+    </header> 
+
+    <aside id="cartSideBar" class="cartSideBar">
+        <div class="cartHeader">
+        <h2>Your Order</h2>
+        <button class="closeCart" onclick="toggleCart()">✖</button>
+        </div>
+    
+        <div id="cartItems" class="cartItems">
+        <p style="text-align:center; color:#aaaaaa;">Your cart is empty.</p>
+        </div>
+
+        <div class="cartFooter">
+        <div class="totalRow">
+            <span>Total:</span>
+            <span id="cartTotal">p0</span>
+        </div>
+        <button class="checkoutBtn" onclick="checkout()">Checkout</button>
+        </div>
+    </aside>
+
+    <section class="searchTab">
+        <div class="search">
+        <input type="text" id="searchBarInput" class="searchBar" placeholder="Search Products" oninput="displayProduct()">
+        </div>
+
+        <div class="filter">
+            <select id="catagoryFilter" class="catagory" onchange="displayProduct()">
+                <option value="all">all</option>
+                <option value="coffee">Coffee</option>
+                <option value="bread">Bread</option>
+            </select>
+        </div>
+    </section>
+
+    <section id="productList" class="productListDesign">
+
+    </section>
+
+
+
+    <script>
+        const products = [
+            { id: 1, name: "Macha", catagory: "coffee", info: "Anteiku's Macha", price: "p45", img: "ProductImages/coffee/MACHA.jpg" },
+            { id: 2, name: "Americano", catagory: "coffee", info: "Anteiku's Americano", price: "p45", img: "ProductImages/coffee/AMERICANO.jpg" },
+            { id: 3, name: "Cappuccino", catagory: "coffee", info: "Anteiku's Cappuccino", price: "p45", img: "ProductImages/coffee/CAPPUCCINO.jpg"},
+            { id: 4, name: "Baguette", catagory:  "bread", info: "Anteiku's Freshly Baked Baguette", price: "p110", img: "ProductImages/bread/BAGUETTE.jpg"},
+            { id: 5, name: "Croissant", catagory: "bread", info: "Anteiku's Freshly Baked Croissant", price: "p65", img: "ProductImages/bread/CROISSANT.jpg"},
+            { id: 6, name: "Sourdough", catagory: "bread", info: "Anteiku's Freshly Baked Sourdough", price: "p130", img: "ProductImages/bread/SOURDOUGH.jpg"},
+            { id: 7, name: "NigaBread", catagory: "bread", info: "Althea's Specialty Where EveryBite takes away Nigativity", price: "p5000", img: "ProductImages/bread/NIGABREAD.jpg"}
+        ];
+
+        function displayProduct() {
+            const search = document.getElementById('searchBarInput').value.toLowerCase();
+            const catagory = document.getElementById('catagoryFilter').value;
+            const productList = document.getElementById('productList');
+
+        let filtered = products.filter(availableProducts => {
+            const filteredSearch = availableProducts.name.toLowerCase().includes(search);
+            const filteredCatagory = catagory === 'all' || availableProducts.catagory === catagory
+            return filteredSearch && filteredCatagory;
+        });
+
+        productList.innerHTML = filtered.map(product => `
+        <div class="productCard">
+            <img class="productImage" src="${product.img}" alt="${product}">
+            <div class="productInfo">
+                <p class="productCatagory">${product.catagory}</p>
+                <p class="productName">${product.name}</p> 
+                <p class="productDescription">${product.info}</p>
+            </div>
+
+            <div class="addCart">
+                <div class="addCartPrice">
+                <p class="productPrice">${product.price}</p>
+                </div>
+                <div class="addCartButtonBox">
+                <button class="addCartButton" onclick="addToCart(${product.id})">Add to Cart
+                </button>
+                </div>
+            </div>
+        </div>
+        `).join('');
+        }
+        
+        let cart = [];
+
+        function addToCart(productId) {
+
+            const selectedProduct = products.find(product => product.id === productId);
+             
+            if (!selectedProduct) return;
+
+            const existingItem = cart.find (item => item.id === productId);
+
+            if (existingItem) {
+
+                existingItem.quantity += 1 
+            } else {
+                const numPrice = parseFloat(selectedProduct.price.replace(/[^0-9.]/g, ''));
+            
+            
+            cart.push({
+                id: selectedProduct.id,
+                name: selectedProduct.name,
+                price: numPrice,
+                quantity: 1
+            });
+
+        }
+            updateCartUI();
+        }
+       
+        function changeQuantity(productId, change) {
+
+            const item = cart.find(item => item.id === productId);
+            if (!item) return;
+
+            item.quantity += change
+
+            if (item.quantity <= 0) {
+                cart = cart.filter(item => item.id !==productId);
+            }
+
+            updateCartUI();
+        }
+
+        function toggleCart() {
+            document.getElementById('cartSideBar').classList.toggle('open');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+            alert("Your cart is empty!");
+            return;
+        }
+            alert("Thank you for your order at Anteiku Coffee Shop!");
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartCount = document.getElementById('cartCount');
+            const cartTotal = document.getElementById('cartTotal');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.innerText = totalItems;
+
+    
+        if (cart.length === 0) {
+            cartItemsContainer.innerHTML = '<p style="text-align:center; color:#aaaaaa;">Your cart is empty.</p>';
+            cartTotal.innerText = 'p0';
+            return;
+        }
+
+        let totalPrice = 0;
+
+        cartItemsContainer.innerHTML = cart.map(item => {
+            const itemTotal = item.price * item.quantity;
+            totalPrice += itemTotal;
+
+                return `
+                    <div class="cartItem">
+                        <div>
+                            <strong>${item.name}</strong>
+                            <p style="margin: 0; font-size: 0.9rem;">p${item.price} x ${item.quantity} = <strong>p${itemTotal}</strong></p>
+                        </div>
+                        <div class="cartControls">
+                            <button onclick="changeQuantity(${item.id}, -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button onclick="changeQuantity(${item.id}, 1)">+</button>
+                        </div>
+                    </div>
+                `;
+        }).join('');
+
+    cartTotal.innerText = 'p' + totalPrice;
+}
+
+        displayProduct();
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang=en>
+  <head>
+    <meta charset="UTF-8">
+    <title>Profile Links</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <style>
+    
+    body::before, body::after { content: ""; position: fixed; inset: 0; transition: opacity 1s ease; z-index: -1; }
+    
+    body::before { background: linear-gradient( to top, #000000, #555555); opacity: 1; }
+    
+    body::after { background: linear-gradient( to top, #665566, #fefffe); opacity: 0; }
+    
+   main > section { display: flex; flex-direction: column; width: auto; justify-content: center; }
+  
+    main { display: flex; flex-direction: column; align-items: center; }
+    
+    main > section { flex: 1; max-width: 18em; }
+    
+    @media (orientation: landscape) { main { display: flex; flex-direction: row;
+    justify-content: center;
+     flex-wrap: wrap;  } }
+     
+    @media (orientation: landscape) { section { margin-left: 1em; margin-right: 1em;  } }
+      
+  body { background: linear-gradient( to top , #000000 , #555555 ); font-size: clamp(1em,1em,1em); line-height: 2em; }
+  
+  hr { margin: 1em -1em 0em -1em; transition: 0.1s; }
+  
+  a { color: #7788ff; transition: 1s; }
+
+  a:hover { background: #5599ff; }
+  
+  ul { margin-left: -3em; font-size: 0.65em; line-height: 1.65em; }
+  
+  header { display: flex; justify-content: center; gap: 1em; background: #222222; background: linear-gradient( to top right, #000000, #333333 ); padding: 1rem 0.5rem 0.5rem 0.5rem; margin: -1em -1em 0 -1em; border-bottom: 0.5em solid #ffffff; transition: all 0.5s; }
+  
+  img { height: 5em; width: 5em; border-radius: 50%; }
+  
+  section { display: flex; flex-direction: column; background: #111111; border: 1px solid #ffffff ; margin-top: 2em; margin-bottom: 2em; color: #ffffff; padding: 1em; border-radius: 15px; height: 10em; width: 18em; transition: 0.6s; }
+  
+  #head2 { align-self: flex-end; }
+  
+  #yinyang { padding: 0 0.4em 0 0.4em; border-radius: 50%; background: #999999; transition: 1s; }
+  
+  #yinyang:hover { background: #888899; }
+  
+  #headerbackground { display: flex; background: #77aaff; background: linear-gradient( to top right, #1133aa, #77aaff ); justify-content: center; align-items: center; border-radius: 50%; padding: 1.5em; border: 3px solid #4488ee; gap: 3em; transition: all 1s; }
+  
+  #headimg { height: 5em; width: 5em; }
+
+  .profileCard { transition: transform 0.2s ease-in-out; }
+      
+  .profileCard:hover { transform: scale(1.5) }    
+  
+  #cardhead { display: flex; justify-content: space-between; padding-right: 2em }
+      
+  #info { display: flex; gap: 2em; align-items: center; }
+  
+  #social { height: 3.5em; width: 3.5em; }
+  
+  body.yang::before { opacity: 0; }
+  body.yang::after { opacity: 1; }
+  
+  body.yang #yinyang { background: #71ACFF; }
+  
+  body.yang #headerbackground { background: linear-gradient(to top right, #556655, #99aa99); border-color: #99bb99; }
+  
+  body.yang header { background: linear-gradient( to top right, #554455, #889988); border-color: #889988; }
+  
+  body.yang section { background: #889988; color: #000000; border-color: #000000; }
+  
+  body.yang a { color: #990066; }
+  
+  body.yang hr { border-color: #000000; }
+  
+    </style>
+    
+  </head>
+  
+  <body>
+    
+   <header>
+    <div id="head1">
+     <div id="headerbackground">
+     <img id="headimg" src="Images/Potato.webp">
+     <h1>Potato's Socials</h1>
+     </div>
+     </div>
+         <div id="head2">
+     <div id="yinyang">🌙</div>
+     </div>
+     </div>
+   </header> 
+   
+   <main>
+     <div class="profileCard">
+     <section id="Cara">
+      
+       <div id="cardhead">
+        <img src="Images/Potato.webp" alt="Profile Picture">
+        <h1>Cara</h1>
+       </div>
+  <hr>     
+       <div id="info">
+      
+       <ul>
+         <li><b>User:</b> Potato_c1</li>
+         <li>Email: <a href="mailto:KartofelMurphy@gmail.com"> KartofelMurphy@gmail.com</a></li>
+         <li>Link: <a href="https://cara.app/potato1">https://cara.app/potato1</a></li>
+       </ul>
+       <img id="social" src="Images/Cara.webp" alt="Cara Logo">
+       </div>
+      
+     </section>
+     </div>
+
+     <div class="profileCard">
+     <section id="InstaGram">
+      
+       <div id="cardhead">
+        <img src="Images/Potato.webp" alt="Profile Picture">
+        <h1>Insta</h1>
+       </div>
+  <hr>     
+       <div id="info">
+      
+       <ul>
+         <li><b>User:</b> Potato_c5</li>
+         <li>Email: <a href="mailto:KartofelMurphy@gmail.com"> KartofelMurphy@gmail.com</a></li>
+         <li>Link: <a href="https://instagram.com/Potato_c5">https://instagram.com/Potato_c5</a></li>
+       </ul>
+       <img id="social" src="Images/Insta.webp" alt="instagram Logo">
+       </div>
+      
+     </section>
+     </div>
+
+     <div class="profileCard">
+     <section id="GitHub">
+      
+       <div id="cardhead">
+        <img src="Images/Potato.webp" alt="Profile Picture">
+        <h1>GitHub</h1>
+       </div>
+  <hr>     
+       <div id="info">
+      
+       <ul>
+         <li><b>User:</b> Potato_c1</li>
+         <li>Email: <a href="mailto:KartofelMurphy@gmail.com"> KartofelMurphy@gmail.com</a></li>
+         <li>Link: <a href="https://github.com/Potato-c1">https://github.com/Potato-c1</a></li>
+       </ul>
+       <img id="social" src="Images/GitHub.webp" alt="GitHub Logo">
+       </div>
+      
+     </section>
+     </div>
+     
+   </main>
+   
+   <script>
+     const yinyang = document.getElementById('yinyang');
+     const body = document.body
+     
+     yinyang.addEventListener('click', () => { body.classList.toggle("yang");
+     
+     if (body.classList.contains("yang"))
+     
+    { yinyang.innerText = '☀️'; }
+    
+    else { yinyang.innerText = '🌙'; } }); 
+     
+   </script>
+    
+  </body>
+  
+  </html>
